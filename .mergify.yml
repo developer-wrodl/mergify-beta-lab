@@ -1,0 +1,18 @@
+merge_queue:
+  mode: parallel
+  max_parallel_checks: 1
+  skip_intermediate_results: false
+
+scopes:
+  source:
+    manual:
+
+queue_rules:
+  - name: beta-controlled-lab
+    batch_size: 1
+    merge_method: squash
+    queue_conditions:
+      - label = beta-lab-queue
+    merge_conditions:
+      - label = human-merge-approved
+      - check-success = controlled-ci
